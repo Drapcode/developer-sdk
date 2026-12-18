@@ -229,10 +229,9 @@ export const getAllItems = async (
 export const getAllItemsOnly = async (
   baseurl: string,
   headers: Record<string, string>,
-  version: number,
   collectionName: string,
   reqQuery: SearchPaginate,
-  query: Query[]
+  query: Query[],
 ) => {
   const queryParams = new URLSearchParams();
 
@@ -253,8 +252,7 @@ export const getAllItemsOnly = async (
     });
   }
   const url = `${baseurl}/collection/${collectionName}/items-only?${queryParams.toString()}`;
-  console.log("url :>> ", url);
-  return request(version, url, { method: "GET", headers });
+  return request(url, { method: "GET", headers });
 };
 export const getAllItemsPost = async (
   baseurl: string,

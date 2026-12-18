@@ -70,7 +70,6 @@ var Environment;
 })(Environment || (exports.Environment = Environment = {}));
 var API_VERSION = 3;
 var DrapcodeApis = /** @class */ (function () {
-    // private protocol: string = "http";
     function DrapcodeApis(projectSeoName, opts) {
         var _a;
         //Network/URL Related
@@ -78,6 +77,7 @@ var DrapcodeApis = /** @class */ (function () {
         this.API_PATH = "webkonnect.space/api";
         // private API_PATH = "prodeless.com:5002/api";
         this.version = API_VERSION;
+        // private protocol :string= "https"
         this.protocol = "https";
         this.seoName = projectSeoName;
         this.xTenantId = opts === null || opts === void 0 ? void 0 : opts.xTenantId;
@@ -156,7 +156,7 @@ var DrapcodeApis = /** @class */ (function () {
         if (envSub) {
             return "".concat(this.protocol, "://").concat(this.seoName, ".").concat(envSub, ".").concat(this.API_PATH, "/v").concat(this.version, "/developer");
         }
-        return "".concat(this.protocol, "://").concat(this.seoName, ".api.").concat(this.API_PATH, "/v").concat(this.version, "/developer");
+        return "".concat(this.protocol, "://").concat(this.seoName, ".").concat(this.API_PATH, "/v").concat(this.version, "/developer");
     };
     DrapcodeApis.prototype.getHeaders = function () {
         var headers = {
@@ -191,6 +191,15 @@ var DrapcodeApis = /** @class */ (function () {
             if (query === void 0) { query = []; }
             return __generator(this, function (_a) {
                 return [2 /*return*/, this.callApi(methods_1.getAllItems, collectionName, reqQuery, query)];
+            });
+        });
+    };
+    DrapcodeApis.prototype.getAllItemsOnly = function (collectionName_1) {
+        return __awaiter(this, arguments, void 0, function (collectionName, reqQuery, query) {
+            if (reqQuery === void 0) { reqQuery = null; }
+            if (query === void 0) { query = []; }
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.callApi(methods_1.getAllItemsOnly, collectionName, reqQuery, query)];
             });
         });
     };

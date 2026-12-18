@@ -45,7 +45,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.aboutMe = exports.sendEmail = exports.deleteFieldItem = exports.clearItem = exports.deleteItemWithUuid = exports.updateItemWithUuid = exports.lastItem = exports.getItemWithUuid = exports.getItemsByids = exports.getAllItemsPost = exports.getAllItems = exports.getItemsCountWithFilter = exports.getItemsWithFilter = exports.createItem = exports.getItemOnly = exports.removeReferenceItem = exports.addReferenceItem = exports.bulkDeleteItems = exports.validateItem = exports.saveCSVData = exports.countItemByValue = exports.bulkCreateItems = void 0;
+exports.aboutMe = exports.sendEmail = exports.deleteFieldItem = exports.clearItem = exports.deleteItemWithUuid = exports.updateItemWithUuid = exports.lastItem = exports.getItemWithUuid = exports.getItemsByids = exports.getAllItemsPost = exports.getAllItemsOnly = exports.getAllItems = exports.getItemsCountWithFilter = exports.getItemsWithFilter = exports.createItem = exports.getItemOnly = exports.removeReferenceItem = exports.addReferenceItem = exports.bulkDeleteItems = exports.validateItem = exports.saveCSVData = exports.countItemByValue = exports.bulkCreateItems = void 0;
 var constants_1 = require("../utils/constants");
 var util_1 = require("../utils/util");
 var request = function (url_1, options_1) {
@@ -80,9 +80,6 @@ var request = function (url_1, options_1) {
         });
     });
 };
-/**
- * POST Calls
- */
 var bulkCreateItems = function (baseurl, headers, collectionName, body) {
     var url = "".concat(baseurl, "/collection/").concat(collectionName, "/bulk");
     return request(url, {
@@ -164,9 +161,6 @@ var removeReferenceItem = function (baseurl, headers, collectionName, data) { re
     });
 }); };
 exports.removeReferenceItem = removeReferenceItem;
-/**
- * GET Calls
- */
 var getItemOnly = function (baseurl, headers, collectionName, itemUuid) { return __awaiter(void 0, void 0, void 0, function () {
     var url;
     return __generator(this, function (_a) {
@@ -175,9 +169,6 @@ var getItemOnly = function (baseurl, headers, collectionName, itemUuid) { return
     });
 }); };
 exports.getItemOnly = getItemOnly;
-/**
- * Final Start
- */
 var createItem = function (baseurl, headers, collectionName, body) { return __awaiter(void 0, void 0, void 0, function () {
     var url, response, result, error_2, message;
     var _a;
@@ -300,6 +291,33 @@ var getAllItems = function (baseurl, headers, collectionName, reqQuery, query) {
     });
 }); };
 exports.getAllItems = getAllItems;
+var getAllItemsOnly = function (baseurl, headers, collectionName, reqQuery, query) { return __awaiter(void 0, void 0, void 0, function () {
+    var queryParams, url;
+    return __generator(this, function (_a) {
+        queryParams = new URLSearchParams();
+        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortField)
+            queryParams.append("sortField", reqQuery.sortField);
+        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortOrder)
+            queryParams.append("sortOrder", reqQuery.sortOrder);
+        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.searchTerm)
+            queryParams.append("searchTerm", reqQuery.searchTerm);
+        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.isPagination) {
+            queryParams.append("page", reqQuery.page);
+            queryParams.append("limit", reqQuery.limit);
+        }
+        if (Array.isArray(query)) {
+            query.forEach(function (query) {
+                var conditionString = constants_1.QueryOperation[query.condition];
+                var field = "".concat(query.field);
+                var value = "".concat(query.value);
+                queryParams.append("".concat(field, ":").concat(conditionString), "".concat(value));
+            });
+        }
+        url = "".concat(baseurl, "/collection/").concat(collectionName, "/items-only?").concat(queryParams.toString());
+        return [2 /*return*/, request(url, { method: "GET", headers: headers })];
+    });
+}); };
+exports.getAllItemsOnly = getAllItemsOnly;
 var getAllItemsPost = function (baseurl, headers, collectionName, reqQuery, query) { return __awaiter(void 0, void 0, void 0, function () {
     var queryParams, searchBody, url;
     return __generator(this, function (_a) {
