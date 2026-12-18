@@ -120,17 +120,20 @@ var DrapcodeApis = /** @class */ (function () {
         return this.xSubTenantId;
     };
     DrapcodeApis.prototype.info = function () {
-        // private protocol :string= "https"
+        var headers = this.getHeaders();
+        if (headers.Authorization) {
+            headers.Authorization = "[redacted]";
+        }
         return {
             seoName: this.seoName,
             xTenantId: this.xTenantId,
             xSubTenantId: this.xSubTenantId,
-            authorization: this.authorization,
+            authorization: this.authorization ? "[redacted]" : undefined,
             environment: this.environment,
             api: this.API_PATH,
             version: this.version,
             protocol: this.protocol,
-            headers: this.getHeaders(),
+            headers: headers,
             url: this.getBaseUrl(),
         };
     };

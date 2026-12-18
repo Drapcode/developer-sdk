@@ -22,16 +22,13 @@ var encryptData = function (data, key, iv) {
         var encrypted = Buffer.concat([cipher.update("".concat(data)), cipher.final()]);
         return handleExtraString(encrypted.toString("base64"), true);
     }
-    catch (error) {
-        console.error("\n Error: ", error);
-        return data;
+    catch (_a) {
+        throw new Error("Failed to encrypt data");
     }
 };
 exports.encryptData = encryptData;
 var decryptData = function (data, key, iv) {
     try {
-        console.log("decryptData: key :>> ", key);
-        console.log("decryptData: iv :>> ", iv);
         var cleaned = handleExtraString(data, false);
         var encryptedData = toBuffer(cleaned);
         if (!iv)
@@ -43,9 +40,8 @@ var decryptData = function (data, key, iv) {
         ]);
         return decrypted.toString();
     }
-    catch (error) {
-        console.error("\n Error: ", error);
-        return data;
+    catch (_a) {
+        throw new Error("Failed to decrypt data");
     }
 };
 exports.decryptData = decryptData;

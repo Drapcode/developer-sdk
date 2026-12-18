@@ -72,7 +72,6 @@ var request = function (url, options, process) {
  */
 var bulkCreateItems = function (baseurl, headers, collectionName, body) {
     var url = "".concat(baseurl, "/collection/").concat(collectionName, "/bulk");
-    console.log("url :>> ", url);
     return request(url, {
         method: "POST",
         headers: headers,
@@ -84,7 +83,6 @@ var countItemByValue = function (baseurl, headers, collectionName, fieldName, fi
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/count-by-field");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -97,7 +95,6 @@ var saveCSVData = function (baseurl, headers, collectionName, items) { return __
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/csv-items");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -110,7 +107,6 @@ var validateItem = function (baseurl, headers, collectionName, item) { return __
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/validate-item");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -123,7 +119,6 @@ var bulkDeleteItems = function (baseurl, headers, collectionName, body) { return
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/bulkDelete");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -136,7 +131,6 @@ var addReferenceItem = function (baseurl, headers, collectionName, data) { retur
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/add-reference");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -149,7 +143,6 @@ var removeReferenceItem = function (baseurl, headers, collectionName, data) { re
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/remove-reference");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -165,7 +158,6 @@ var getItemOnly = function (baseurl, headers, collectionName, itemUuid) { return
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/item-only/").concat(itemUuid);
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
@@ -180,7 +172,6 @@ var createItem = function (baseurl, headers, collectionName, body) { return __aw
         switch (_b.label) {
             case 0:
                 url = "".concat(baseurl, "/collection/").concat(collectionName, "/items");
-                console.log("url :>> ", url);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 6, , 7]);
@@ -197,7 +188,6 @@ var createItem = function (baseurl, headers, collectionName, body) { return __aw
             case 4: return [4 /*yield*/, response.json()];
             case 5:
                 result = _b.sent();
-                console.log("result request:>> ", result);
                 return [2 /*return*/, (0, util_1.processCreateItemResponse)(result)];
             case 6:
                 error_2 = _b.sent();
@@ -215,7 +205,6 @@ var getItemsWithFilter = function (baseurl, headers, collectionName, filterUuid)
         switch (_b.label) {
             case 0:
                 url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/items");
-                console.log("url :>> ", url);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 6, , 7]);
@@ -245,7 +234,6 @@ var getItemsCountWithFilter = function (baseurl, headers, collectionName, filter
         switch (_b.label) {
             case 0:
                 url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/count");
-                console.log("url :>> ", url);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 6, , 7]);
@@ -295,7 +283,6 @@ var getAllItems = function (baseurl, headers, collectionName, reqQuery, query) {
             });
         }
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/items?").concat(queryParams.toString());
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
@@ -326,7 +313,6 @@ var getAllItemsPost = function (baseurl, headers, collectionName, reqQuery, quer
             });
         }
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/items/search?").concat(queryParams.toString());
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -339,7 +325,6 @@ var getItemsByids = function (baseurl, headers, collectionName, body) { return _
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/itemsbyids");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "POST",
                 headers: headers,
@@ -355,7 +340,6 @@ var getItemWithUuid = function (baseurl, headers, collectionName, itemId) { retu
         switch (_b.label) {
             case 0:
                 url = "".concat(baseurl, "/collection/").concat(collectionName, "/item/").concat(itemId);
-                console.log("url :>> ", url);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 6, , 7]);
@@ -385,7 +369,6 @@ var lastItem = function (baseurl, headers, collectionName) { return __awaiter(vo
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/last-item");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
@@ -397,7 +380,6 @@ var updateItemWithUuid = function (baseurl, headers, collectionName, itemUuid, b
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/item/").concat(itemUuid);
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, {
                 method: "PUT",
                 headers: headers,
@@ -413,7 +395,6 @@ var deleteItemWithUuid = function (baseurl, headers, collectionName, itemUuid) {
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/item/").concat(itemUuid);
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "DELETE", headers: headers })];
     });
 }); };
@@ -422,7 +403,6 @@ var clearItem = function (baseurl, headers, collectionName) { return __awaiter(v
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/clear-item/");
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "DELETE", headers: headers })];
     });
 }); };
@@ -431,7 +411,6 @@ var deleteFieldItem = function (baseurl, headers, collectionName, fieldName) { r
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/delete-field-record/").concat(fieldName);
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "DELETE", headers: headers })];
     });
 }); };
@@ -443,7 +422,6 @@ var sendEmail = function (baseurl, headers, templateId, sendTo) { return __await
     var url;
     return __generator(this, function (_a) {
         url = "".concat(baseurl, "/sendEmail/").concat(templateId, "/user/").concat(sendTo);
-        console.log("url :>> ", url);
         return [2 /*return*/, request(url, { method: "POST", headers: headers })];
     });
 }); };

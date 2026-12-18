@@ -55,10 +55,7 @@ var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, 
     return __generator(this, function (_b) {
         switch (_b.label) {
             case 0:
-                console.log("API call started");
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 4, , 5]);
+                _b.trys.push([0, 3, , 4]);
                 if (!apiData) {
                     return [2 /*return*/, { status: 402, error: {}, message: ErrorTypes.INVALID_DATA }];
                 }
@@ -83,7 +80,7 @@ var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, 
                     extra.body = body;
                 }
                 return [4 /*yield*/, fetch(url, extra)];
-            case 2:
+            case 1:
                 response = _b.sent();
                 if (!(response === null || response === void 0 ? void 0 : response.ok)) {
                     return [2 /*return*/, {
@@ -92,20 +89,18 @@ var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, 
                             message: response.statusText,
                         }];
                 }
-                console.log("API call finished");
                 _a = {
                     status: response.status,
                     error: null,
                     headers: response.headers
                 };
                 return [4 /*yield*/, response.json()];
-            case 3: return [2 /*return*/, (_a.data = _b.sent(),
+            case 2: return [2 /*return*/, (_a.data = _b.sent(),
                     _a)];
-            case 4:
+            case 3:
                 error_1 = _b.sent();
-                console.log("error", error_1);
                 return [2 /*return*/, { status: 402, error: error_1, message: error_1.message }];
-            case 5: return [2 /*return*/];
+            case 4: return [2 /*return*/];
         }
     });
 }); };

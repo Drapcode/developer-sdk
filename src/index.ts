@@ -107,17 +107,20 @@ export class DrapcodeApis {
   }
 
   public info(): any {
-    // private protocol :string= "https"
+    const headers = this.getHeaders();
+    if (headers.Authorization) {
+      headers.Authorization = "[redacted]";
+    }
     return {
       seoName: this.seoName,
       xTenantId: this.xTenantId,
       xSubTenantId: this.xSubTenantId,
-      authorization: this.authorization,
+      authorization: this.authorization ? "[redacted]" : undefined,
       environment: this.environment,
       api: this.API_PATH,
       version: this.version,
       protocol: this.protocol,
-      headers: this.getHeaders(),
+      headers,
       url: this.getBaseUrl(),
     };
   }

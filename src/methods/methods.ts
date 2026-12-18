@@ -34,7 +34,6 @@ export const bulkCreateItems = (
   body: any[],
 ) => {
   const url = `${baseurl}/collection/${collectionName}/bulk`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -50,7 +49,6 @@ export const countItemByValue = async (
   fieldValue: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/count-by-field`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -65,7 +63,6 @@ export const saveCSVData = async (
   items: any[],
 ) => {
   const url = `${baseurl}/collection/${collectionName}/csv-items`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -80,7 +77,6 @@ export const validateItem = async (
   item: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/validate-item`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -95,7 +91,6 @@ export const bulkDeleteItems = async (
   body: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/bulkDelete`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -110,7 +105,6 @@ export const addReferenceItem = async (
   data: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/add-reference`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -125,7 +119,6 @@ export const removeReferenceItem = async (
   data: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/remove-reference`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -144,7 +137,6 @@ export const getItemOnly = async (
   itemUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/item-only/${itemUuid}`;
-  console.log("url :>> ", url);
   return request(url, { method: "GET", headers });
 };
 /**
@@ -157,7 +149,6 @@ export const createItem = async (
   body: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/items`;
-  console.log("url :>> ", url);
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -167,7 +158,6 @@ export const createItem = async (
     if (!response.ok) return await processCreateErrorResponse(response);
 
     const result = await response.json();
-    console.log("result request:>> ", result);
     return processCreateItemResponse(result);
   } catch (error: any) {
     const message = error?.message?.replace("fetch failed", "Network Error");
@@ -182,7 +172,6 @@ export const getItemsWithFilter = async (
   filterUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/filter/${filterUuid}/items`;
-  console.log("url :>> ", url);
   try {
     const response = await fetch(url, { method: "GET", headers });
     if (!response.ok) return await processCreateErrorResponse(response);
@@ -202,7 +191,6 @@ export const getItemsCountWithFilter = async (
   filterUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/filter/${filterUuid}/count`;
-  console.log("url :>> ", url);
   try {
     const response = await fetch(url, { method: "GET", headers });
     if (!response.ok) return await createErrorResponse(response);
@@ -245,7 +233,6 @@ export const getAllItems = async (
     });
   }
   const url = `${baseurl}/collection/${collectionName}/items?${queryParams.toString()}`;
-  console.log("url :>> ", url);
   return request(url, { method: "GET", headers });
 };
 export const getAllItemsPost = async (
@@ -277,7 +264,6 @@ export const getAllItemsPost = async (
     });
   }
   const url = `${baseurl}/collection/${collectionName}/items/search?${queryParams.toString()}`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -291,7 +277,6 @@ export const getItemsByids = async (
   body: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/itemsbyids`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "POST",
     headers,
@@ -306,7 +291,6 @@ export const getItemWithUuid = async (
   itemId: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/item/${itemId}`;
-  console.log("url :>> ", url);
   try {
     const response = await fetch(url, { method: "GET", headers });
     if (!response.ok) return await processCreateErrorResponse(response);
@@ -328,7 +312,6 @@ export const lastItem = async (
   collectionName: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/last-item`;
-  console.log("url :>> ", url);
   return request(url, { method: "GET", headers });
 };
 /**
@@ -343,7 +326,6 @@ export const updateItemWithUuid = async (
   body: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/item/${itemUuid}`;
-  console.log("url :>> ", url);
   return request(url, {
     method: "PUT",
     headers,
@@ -361,7 +343,6 @@ export const deleteItemWithUuid = async (
   itemUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/item/${itemUuid}`;
-  console.log("url :>> ", url);
   return request(url, { method: "DELETE", headers });
 };
 
@@ -371,7 +352,6 @@ export const clearItem = async (
   collectionName: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/clear-item/`;
-  console.log("url :>> ", url);
   return request(url, { method: "DELETE", headers });
 };
 
@@ -382,7 +362,6 @@ export const deleteFieldItem = async (
   fieldName: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/delete-field-record/${fieldName}`;
-  console.log("url :>> ", url);
   return request(url, { method: "DELETE", headers });
 };
 
@@ -396,7 +375,6 @@ export const sendEmail = async (
   sendTo: any,
 ) => {
   const url = `${baseurl}/sendEmail/${templateId}/user/${sendTo}`;
-  console.log("url :>> ", url);
   return request(url, { method: "POST", headers });
 };
 
