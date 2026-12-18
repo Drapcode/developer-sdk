@@ -9,8 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
@@ -48,17 +48,14 @@ var MethodTypes;
     MethodTypes["PATCH"] = "patch";
     MethodTypes["PUT"] = "put";
     MethodTypes["DELETE"] = "delete";
-})(MethodTypes = exports.MethodTypes || (exports.MethodTypes = {}));
+})(MethodTypes || (exports.MethodTypes = MethodTypes = {}));
 var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, function () {
     var method, url, headers, body, response, bodyMethods, extra, error_1;
     var _a;
     return __generator(this, function (_b) {
         switch (_b.label) {
             case 0:
-                console.log("API call started");
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 4, , 5]);
+                _b.trys.push([0, 3, , 4]);
                 if (!apiData) {
                     return [2 /*return*/, { status: 402, error: {}, message: ErrorTypes.INVALID_DATA }];
                 }
@@ -83,7 +80,7 @@ var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, 
                     extra.body = body;
                 }
                 return [4 /*yield*/, fetch(url, extra)];
-            case 2:
+            case 1:
                 response = _b.sent();
                 if (!(response === null || response === void 0 ? void 0 : response.ok)) {
                     return [2 /*return*/, {
@@ -92,20 +89,18 @@ var makeAPICall = function (apiData) { return __awaiter(void 0, void 0, void 0, 
                             message: response.statusText,
                         }];
                 }
-                console.log("API call finished");
                 _a = {
                     status: response.status,
                     error: null,
                     headers: response.headers
                 };
                 return [4 /*yield*/, response.json()];
-            case 3: return [2 /*return*/, (_a.data = _b.sent(),
+            case 2: return [2 /*return*/, (_a.data = _b.sent(),
                     _a)];
-            case 4:
+            case 3:
                 error_1 = _b.sent();
-                console.log("error", error_1);
                 return [2 /*return*/, { status: 402, error: error_1, message: error_1.message }];
-            case 5: return [2 /*return*/];
+            case 4: return [2 /*return*/];
         }
     });
 }); };

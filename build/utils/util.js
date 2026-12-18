@@ -9,8 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
@@ -50,7 +50,6 @@ var createErrorResponse = function (error) { return __awaiter(void 0, void 0, vo
             case 0:
                 status = error === null || error === void 0 ? void 0 : error.status;
                 cloneError = error.clone();
-                console.log("status :>> ", status);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 3, , 5]);
@@ -67,7 +66,6 @@ var createErrorResponse = function (error) { return __awaiter(void 0, void 0, vo
                 responseData = _b.sent();
                 return [3 /*break*/, 5];
             case 5:
-                console.log("responseData :>> ", responseData);
                 if (status === 404) {
                     finalMessage = "Not found";
                     if (responseData.error || responseData.message) {
@@ -120,7 +118,6 @@ var createErrorResponse = function (error) { return __awaiter(void 0, void 0, vo
 }); };
 exports.createErrorResponse = createErrorResponse;
 var processFilterResponse = function (response) {
-    console.log("response :>> ", response);
     var code = response.code, message = response.message, result = response.result, count = response.count;
     if (code === 200) {
         return {
@@ -145,7 +142,6 @@ exports.processFilterResponse = processFilterResponse;
 var processCountFilterResponse = function () { };
 exports.processCountFilterResponse = processCountFilterResponse;
 var processCreateItemResponse = function (response) {
-    console.log("1", response);
     var code = response.code, message = response.message, data = response.data, status = response.status, error = response.error;
     if ([200, 201].includes(code)) {
         return {
@@ -159,13 +155,11 @@ var processCreateItemResponse = function (response) {
 };
 exports.processCreateItemResponse = processCreateItemResponse;
 var processCreateErrorResponse = function (error) { return __awaiter(void 0, void 0, void 0, function () {
-    var status, cloneError, responseData, _a;
+    var cloneError, responseData, _a;
     return __generator(this, function (_b) {
         switch (_b.label) {
             case 0:
-                status = error === null || error === void 0 ? void 0 : error.status;
                 cloneError = error.clone();
-                console.log("status :>> ", status);
                 _b.label = 1;
             case 1:
                 _b.trys.push([1, 3, , 5]);
@@ -181,9 +175,7 @@ var processCreateErrorResponse = function (error) { return __awaiter(void 0, voi
                 // If it's not JSON, fallback to text
                 responseData = _b.sent();
                 return [3 /*break*/, 5];
-            case 5:
-                console.log("responseData :>> ", responseData);
-                return [2 /*return*/, responseData];
+            case 5: return [2 /*return*/, responseData];
         }
     });
 }); };
@@ -192,11 +184,9 @@ var processListResponse = function () { };
 exports.processListResponse = processListResponse;
 var processResponse = function (result) {
     var _a, _b;
-    console.log("1", result);
     if ((result === null || result === void 0 ? void 0 : result.status) === "FAILED") {
         var statusCode = ((_a = result === null || result === void 0 ? void 0 : result.error) === null || _a === void 0 ? void 0 : _a.errStatus) || 400;
         var errorMessage = ((_b = result === null || result === void 0 ? void 0 : result.error) === null || _b === void 0 ? void 0 : _b.message) || defaultMessages[statusCode] || "API Failed";
-        console.log("errorMessage :>> ", errorMessage);
         return {
             code: statusCode,
             success: false,
@@ -205,7 +195,6 @@ var processResponse = function (result) {
             data: "",
         };
     }
-    console.log("2", result === null || result === void 0 ? void 0 : result.code);
     if (![200, 201].includes(result === null || result === void 0 ? void 0 : result.code)) {
         var errorMessage = (result === null || result === void 0 ? void 0 : result.data) || defaultMessages[result === null || result === void 0 ? void 0 : result.code] || "An error occurred";
         return {
@@ -216,8 +205,6 @@ var processResponse = function (result) {
             data: "",
         };
     }
-    console.log("3");
-    console.log("After all check result :>> ", result);
     return {
         code: 200,
         success: true,

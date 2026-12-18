@@ -16,7 +16,6 @@ export type APIData = {
   body: object;
 };
 export const makeAPICall = async (apiData: APIData) => {
-  console.log("API call started");
   try {
     if (!apiData) {
       return { status: 402, error: {}, message: ErrorTypes.INVALID_DATA };
@@ -52,7 +51,6 @@ export const makeAPICall = async (apiData: APIData) => {
         message: response.statusText,
       };
     }
-    console.log("API call finished");
     return {
       status: response.status,
       error: null,
@@ -60,7 +58,6 @@ export const makeAPICall = async (apiData: APIData) => {
       data: await response.json(),
     };
   } catch (error: any) {
-    console.log("error", error);
     return { status: 402, error: error, message: error.message };
   }
 };

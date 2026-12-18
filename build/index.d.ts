@@ -6,39 +6,28 @@ export declare enum Environment {
     ALPHA = "ALPHA"
 }
 export interface DrapcodeApiOptions {
-    xApiKey?: string;
     xTenantId?: string;
     xSubTenantId?: string;
     authorization?: string;
     environment?: Environment | keyof typeof Environment | string;
-    builderKey?: string;
-    version?: number;
 }
 export declare class DrapcodeApis {
     private seoName;
-    private xApiKey?;
     private xTenantId?;
     private xSubTenantId?;
     private authorization?;
     private environment;
-    private builderKey?;
     private API_PATH;
-    private version?;
+    private readonly version;
     private protocol;
     constructor(projectSeoName: string, opts?: DrapcodeApiOptions);
-    constructor(project_seo_name: string, xApiKey: string, authorization: string, environment: Environment | string);
     setProjectSeoName(seo_name: string): void;
     getProjectSeoName(): string;
-    setXApiKey(apiKey: string): void;
-    getXApiKey(): string | undefined;
     setAuthorization(authorization: string): void;
     getAuthorization(): string | undefined;
     setEnvironment(env: string): void;
     getEnvironment(): string | undefined;
-    setBuilderKey(builderKey: string): void;
-    getBuilderKey(): string | undefined;
-    setVersion(version: number): void;
-    getVersion(): number | undefined;
+    getVersion(): number;
     setXTenantId(tenantId: string): void;
     getXTenantId(): string | undefined;
     setXSubTenantId(subTenantId: string): void;
