@@ -13,4 +13,4 @@ var QueryOperation;
     QueryOperation["GREATER_THAN"] = "GREATER_THAN";
     QueryOperation["IN_LIST"] = "IN_LIST";
     QueryOperation["NOT_IN_LIST"] = "NOT_IN_LIST";
-})(QueryOperation = exports.QueryOperation || (exports.QueryOperation = {}));
+})(QueryOperation || (exports.QueryOperation = QueryOperation = {}));

@@ -23,8 +23,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
     function verb(n) { return function (v) { return step([n, v]); }; }
     function step(op) {
         if (f) throw new TypeError("Generator is already executing.");
@@ -67,7 +67,7 @@ var Environment;
     Environment["PREVIEW"] = "PREVIEW";
     Environment["BETA"] = "BETA";
     Environment["ALPHA"] = "ALPHA";
-})(Environment = exports.Environment || (exports.Environment = {}));
+})(Environment || (exports.Environment = Environment = {}));
 var API_VERSION = 3;
 var DrapcodeApis = /** @class */ (function () {
     // private protocol: string = "http";
@@ -185,19 +185,19 @@ var DrapcodeApis = /** @class */ (function () {
             });
         });
     };
-    DrapcodeApis.prototype.getAllItems = function (collectionName, reqQuery, query) {
-        if (reqQuery === void 0) { reqQuery = null; }
-        if (query === void 0) { query = []; }
-        return __awaiter(this, void 0, void 0, function () {
+    DrapcodeApis.prototype.getAllItems = function (collectionName_1) {
+        return __awaiter(this, arguments, void 0, function (collectionName, reqQuery, query) {
+            if (reqQuery === void 0) { reqQuery = null; }
+            if (query === void 0) { query = []; }
             return __generator(this, function (_a) {
                 return [2 /*return*/, this.callApi(methods_1.getAllItems, collectionName, reqQuery, query)];
             });
         });
     };
-    DrapcodeApis.prototype.getAllItemsPost = function (collectionName, reqQuery, query) {
-        if (reqQuery === void 0) { reqQuery = null; }
-        if (query === void 0) { query = []; }
-        return __awaiter(this, void 0, void 0, function () {
+    DrapcodeApis.prototype.getAllItemsPost = function (collectionName_1) {
+        return __awaiter(this, arguments, void 0, function (collectionName, reqQuery, query) {
+            if (reqQuery === void 0) { reqQuery = null; }
+            if (query === void 0) { query = []; }
             return __generator(this, function (_a) {
                 return [2 /*return*/, this.callApi(methods_1.getAllItemsPost, collectionName, reqQuery, query)];
             });
