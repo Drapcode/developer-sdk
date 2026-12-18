@@ -16,16 +16,13 @@ export const encryptData = (data: string, key: string, iv?: string): string => {
     const cipher = createCipher(key, iv);
     const encrypted = Buffer.concat([cipher.update(`${data}`), cipher.final()]);
     return handleExtraString(encrypted.toString("base64"), true);
-  } catch (error) {
-    console.error("\n Error: ", error);
-    return data;
+  } catch {
+    throw new Error("Failed to encrypt data");
   }
 };
 
 export const decryptData = (data: string, key: string, iv?: string): string => {
   try {
-    console.log("decryptData: key :>> ", key);
-    console.log("decryptData: iv :>> ", iv);
     const cleaned = handleExtraString(data, false);
     const encryptedData = toBuffer(cleaned);
     if (!iv) iv = fixedIv;
@@ -35,9 +32,8 @@ export const decryptData = (data: string, key: string, iv?: string): string => {
       decipher.final(),
     ]);
     return decrypted.toString();
-  } catch (error) {
-    console.error("\n Error: ", error);
-    return data;
+  } catch {
+    throw new Error("Failed to decrypt data");
   }
 };
 

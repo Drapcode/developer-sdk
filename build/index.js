@@ -68,45 +68,29 @@ var Environment;
     Environment["BETA"] = "BETA";
     Environment["ALPHA"] = "ALPHA";
 })(Environment = exports.Environment || (exports.Environment = {}));
+var API_VERSION = 3;
 var DrapcodeApis = /** @class */ (function () {
-    function DrapcodeApis(projectSeoName, opts, authorization, environment) {
+    // private protocol: string = "http";
+    function DrapcodeApis(projectSeoName, opts) {
         var _a;
         //Network/URL Related
         // private API_PATH = "drapcode.io/api/";
-        this.API_PATH = "webkonnect.site/api";
+        this.API_PATH = "webkonnect.space/api";
         // private API_PATH = "prodeless.com:5002/api";
-        this.version = 1;
-        // private protocol :string= "https"
+        this.version = API_VERSION;
         this.protocol = "https";
         this.seoName = projectSeoName;
-        if (typeof opts === "object" && opts != null) {
-            this.xApiKey = opts.xApiKey;
-            this.xTenantId = opts.xTenantId;
-            this.xSubTenantId = opts.xSubTenantId;
-            this.authorization = opts.authorization;
-            this.environment =
-                (_a = opts.environment) !== null && _a !== void 0 ? _a : Environment.PRODUCTION;
-            this.builderKey = opts.builderKey;
-            this.version = opts.version;
-        }
-        else {
-            this.xApiKey = opts;
-            this.authorization = authorization;
-            this.environment = environment !== null && environment !== void 0 ? environment : Environment.PRODUCTION;
-            this.version = 1;
-        }
+        this.xTenantId = opts === null || opts === void 0 ? void 0 : opts.xTenantId;
+        this.xSubTenantId = opts === null || opts === void 0 ? void 0 : opts.xSubTenantId;
+        this.authorization = opts === null || opts === void 0 ? void 0 : opts.authorization;
+        this.environment =
+            (_a = opts === null || opts === void 0 ? void 0 : opts.environment) !== null && _a !== void 0 ? _a : Environment.PRODUCTION;
     }
     DrapcodeApis.prototype.setProjectSeoName = function (seo_name) {
         this.seoName = seo_name;
     };
     DrapcodeApis.prototype.getProjectSeoName = function () {
         return this.seoName;
-    };
-    DrapcodeApis.prototype.setXApiKey = function (apiKey) {
-        this.xApiKey = apiKey;
-    };
-    DrapcodeApis.prototype.getXApiKey = function () {
-        return this.xApiKey;
     };
     DrapcodeApis.prototype.setAuthorization = function (authorization) {
         this.authorization = authorization;
@@ -119,15 +103,6 @@ var DrapcodeApis = /** @class */ (function () {
     };
     DrapcodeApis.prototype.getEnvironment = function () {
         return this.environment;
-    };
-    DrapcodeApis.prototype.setBuilderKey = function (builderKey) {
-        this.builderKey = builderKey;
-    };
-    DrapcodeApis.prototype.getBuilderKey = function () {
-        return this.builderKey;
-    };
-    DrapcodeApis.prototype.setVersion = function (version) {
-        this.version = version;
     };
     DrapcodeApis.prototype.getVersion = function () {
         return this.version;
@@ -145,19 +120,20 @@ var DrapcodeApis = /** @class */ (function () {
         return this.xSubTenantId;
     };
     DrapcodeApis.prototype.info = function () {
-        // private protocol :string= "https"
+        var headers = this.getHeaders();
+        if (headers.Authorization) {
+            headers.Authorization = "[redacted]";
+        }
         return {
             seoName: this.seoName,
-            xApiKey: this.xApiKey,
             xTenantId: this.xTenantId,
             xSubTenantId: this.xSubTenantId,
-            authorization: this.authorization,
+            authorization: this.authorization ? "[redacted]" : undefined,
             environment: this.environment,
-            builderKey: this.builderKey,
             api: this.API_PATH,
             version: this.version,
             protocol: this.protocol,
-            headers: this.getHeaders(),
+            headers: headers,
             url: this.getBaseUrl(),
         };
     };
@@ -180,16 +156,13 @@ var DrapcodeApis = /** @class */ (function () {
         if (envSub) {
             return "".concat(this.protocol, "://").concat(this.seoName, ".").concat(envSub, ".").concat(this.API_PATH, "/v").concat(this.version, "/developer");
         }
-        return "".concat(this.protocol, "://").concat(this.seoName, ".").concat(this.API_PATH, "/v").concat(this.version, "/developer");
+        return "".concat(this.protocol, "://").concat(this.seoName, ".api.").concat(this.API_PATH, "/v").concat(this.version, "/developer");
     };
     DrapcodeApis.prototype.getHeaders = function () {
         var headers = {
             "Content-Type": "application/json",
             Accept: "application/json",
         };
-        if (this.xApiKey) {
-            headers["x-api-key"] = this.xApiKey;
-        }
         if (this.xTenantId) {
             headers["x-tenant-id"] = this.xTenantId;
         }
@@ -198,9 +171,6 @@ var DrapcodeApis = /** @class */ (function () {
         }
         if (this.authorization) {
             headers["Authorization"] = this.authorization;
-        }
-        if (this.builderKey) {
-            headers["builder-key"] = this.builderKey;
         }
         return headers;
     };
@@ -211,10 +181,7 @@ var DrapcodeApis = /** @class */ (function () {
         }
         return __awaiter(this, void 0, void 0, function () {
             return __generator(this, function (_a) {
-                return [2 /*return*/, fn.apply(void 0, __spreadArray([this.getBaseUrl(),
-                        this.getHeaders(),
-                        this.getVersion() || 2,
-                        name], args, false))];
+                return [2 /*return*/, fn.apply(void 0, __spreadArray([this.getBaseUrl(), this.getHeaders(), name], args, false))];
             });
         });
     };
@@ -227,12 +194,12 @@ var DrapcodeApis = /** @class */ (function () {
             });
         });
     };
-    DrapcodeApis.prototype.getAllItemsOnly = function (collectionName, reqQuery, query) {
+    DrapcodeApis.prototype.getAllItemsPost = function (collectionName, reqQuery, query) {
         if (reqQuery === void 0) { reqQuery = null; }
         if (query === void 0) { query = []; }
         return __awaiter(this, void 0, void 0, function () {
             return __generator(this, function (_a) {
-                return [2 /*return*/, this.callApi(methods_1.getAllItemsOnly, collectionName, reqQuery, query)];
+                return [2 /*return*/, this.callApi(methods_1.getAllItemsPost, collectionName, reqQuery, query)];
             });
         });
     };
