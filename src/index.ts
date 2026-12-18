@@ -30,24 +30,21 @@ export enum Environment {
   ALPHA = "ALPHA",
 }
 
+const API_VERSION = 3;
+
 export interface DrapcodeApiOptions {
-  xApiKey?: string;
   xTenantId?: string;
   xSubTenantId?: string;
   authorization?: string;
   environment?: Environment | keyof typeof Environment | string;
-  builderKey?: string;
-  version?: number;
 }
 
 export class DrapcodeApis {
   private seoName: string;
-  private xApiKey?: string;
   private xTenantId?: string;
   private xSubTenantId?: string;
   private authorization?: string; //authorization
   private environment: Environment | string;
-  private builderKey?: string; //for builder auth
 
   //Network/URL Related
 
@@ -56,42 +53,18 @@ export class DrapcodeApis {
 
   // private API_PATH = "prodeless.com:5002/api";
 
-  private version?: number = 1;
+  private readonly version: number = API_VERSION;
 
   private protocol: string = "https";
   // private protocol: string = "http";
 
-  constructor(projectSeoName: string, opts?: DrapcodeApiOptions);
-  constructor(
-    project_seo_name: string,
-    xApiKey: string,
-    authorization: string,
-    environment: Environment | string,
-  );
-
-  constructor(
-    projectSeoName: string,
-    opts?: DrapcodeApiOptions | string,
-    authorization?: string,
-    environment?: Environment | string,
-  ) {
+  constructor(projectSeoName: string, opts?: DrapcodeApiOptions) {
     this.seoName = projectSeoName;
-
-    if (typeof opts === "object" && opts != null) {
-      this.xApiKey = opts.xApiKey;
-      this.xTenantId = opts.xTenantId;
-      this.xSubTenantId = opts.xSubTenantId;
-      this.authorization = opts.authorization;
-      this.environment =
-        (opts.environment as Environment) ?? Environment.PRODUCTION;
-      this.builderKey = opts.builderKey;
-      this.version = opts.version;
-    } else {
-      this.xApiKey = opts;
-      this.authorization = authorization;
-      this.environment = environment ?? Environment.PRODUCTION;
-      this.version = 1;
-    }
+    this.xTenantId = opts?.xTenantId;
+    this.xSubTenantId = opts?.xSubTenantId;
+    this.authorization = opts?.authorization;
+    this.environment =
+      (opts?.environment as Environment) ?? Environment.PRODUCTION;
   }
 
   public setProjectSeoName(seo_name: string): void {
@@ -99,13 +72,6 @@ export class DrapcodeApis {
   }
   public getProjectSeoName(): string {
     return this.seoName;
-  }
-
-  public setXApiKey(apiKey: string) {
-    this.xApiKey = apiKey;
-  }
-  public getXApiKey(): string | undefined {
-    return this.xApiKey;
   }
 
   public setAuthorization(authorization: string) {
@@ -122,18 +88,7 @@ export class DrapcodeApis {
     return this.environment;
   }
 
-  public setBuilderKey(builderKey: string) {
-    this.builderKey = builderKey;
-  }
-  public getBuilderKey(): string | undefined {
-    return this.builderKey;
-  }
-
-  public setVersion(version: number) {
-    this.version = version;
-  }
-
-  public getVersion(): number | undefined {
+  public getVersion(): number {
     return this.version;
   }
 
@@ -155,12 +110,10 @@ export class DrapcodeApis {
     // private protocol :string= "https"
     return {
       seoName: this.seoName,
-      xApiKey: this.xApiKey,
       xTenantId: this.xTenantId,
       xSubTenantId: this.xSubTenantId,
       authorization: this.authorization,
       environment: this.environment,
-      builderKey: this.builderKey,
       api: this.API_PATH,
       version: this.version,
       protocol: this.protocol,
@@ -197,9 +150,6 @@ export class DrapcodeApis {
       "Content-Type": "application/json",
       Accept: "application/json",
     };
-    if (this.xApiKey) {
-      headers["x-api-key"] = this.xApiKey;
-    }
     if (this.xTenantId) {
       headers["x-tenant-id"] = this.xTenantId;
     }
@@ -209,9 +159,6 @@ export class DrapcodeApis {
     if (this.authorization) {
       headers["Authorization"] = this.authorization;
     }
-    if (this.builderKey) {
-      headers["builder-key"] = this.builderKey;
-    }
     return headers;
   }
 
@@ -219,19 +166,12 @@ export class DrapcodeApis {
     fn: (
       baseUrl: string,
       headers: Record<string, string>,
-      version: number,
       ...args: any[]
     ) => Promise<T>,
     name: string,
     ...args: any[]
   ): Promise<T> {
-    return fn(
-      this.getBaseUrl(),
-      this.getHeaders(),
-      this.getVersion() || 2,
-      name,
-      ...args,
-    );
+    return fn(this.getBaseUrl(), this.getHeaders(), name, ...args);
   }
 
   async getAllItems(
