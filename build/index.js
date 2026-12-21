@@ -59,7 +59,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DrapcodeApis = exports.Environment = void 0;
+exports.normalizeSdkResponse = exports.DrapcodeApis = exports.Environment = void 0;
 var methods_1 = require("./methods/methods");
 var Environment;
 (function (Environment) {
@@ -342,3 +342,5 @@ exports.DrapcodeApis = DrapcodeApis;
 __exportStar(require("./utils/index"), exports);
 __exportStar(require("./utils/crypt"), exports);
 __exportStar(require("./utils/constants"), exports);
+var util_1 = require("./utils/util");
+Object.defineProperty(exports, "normalizeSdkResponse", { enumerable: true, get: function () { return util_1.normalizeSdkResponse; } });

@@ -265,3 +265,11 @@ export class DrapcodeApis {
 export * from "./utils/index";
 export * from "./utils/crypt";
 export * from "./utils/constants";
+export {
+  StandardSdkStatus,
+  StandardSdkMeta,
+  StandardSdkErrorDetails,
+  StandardSdkError,
+  StandardSdkResponse,
+  normalizeSdkResponse,
+} from "./utils/util";
