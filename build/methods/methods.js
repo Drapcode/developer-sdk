@@ -54,27 +54,27 @@ var request = function (url_1, options_1) {
         args_1[_i - 2] = arguments[_i];
     }
     return __awaiter(void 0, __spreadArray([url_1, options_1], args_1, true), void 0, function (url, options, process) {
-        var response, result, error_1, message;
-        var _a;
+        var response, result, error_1;
         if (process === void 0) { process = true; }
-        return __generator(this, function (_b) {
-            switch (_b.label) {
+        return __generator(this, function (_a) {
+            switch (_a.label) {
                 case 0:
-                    _b.trys.push([0, 5, , 6]);
+                    _a.trys.push([0, 5, , 6]);
                     return [4 /*yield*/, fetch(url, options)];
                 case 1:
-                    response = _b.sent();
+                    response = _a.sent();
                     if (!!response.ok) return [3 /*break*/, 3];
                     return [4 /*yield*/, (0, util_1.createErrorResponse)(response)];
-                case 2: return [2 /*return*/, _b.sent()];
-                case 3: return [4 /*yield*/, response.json()];
+                case 2: return [2 /*return*/, (_a.sent())];
+                case 3: return [4 /*yield*/, (0, util_1.readResponseBody)(response)];
                 case 4:
-                    result = _b.sent();
-                    return [2 /*return*/, process ? (0, util_1.processResponse)(result) : result];
+                    result = _a.sent();
+                    return [2 /*return*/, process
+                            ? (0, util_1.normalizeSdkResponse)(result, response.status)
+                            : result];
                 case 5:
-                    error_1 = _b.sent();
-                    message = (_a = error_1 === null || error_1 === void 0 ? void 0 : error_1.message) === null || _a === void 0 ? void 0 : _a.replace("fetch failed", "Network Error");
-                    return [2 /*return*/, { code: 500, error: message, message: message }];
+                    error_1 = _a.sent();
+                    return [2 /*return*/, (0, util_1.createNetworkErrorResponse)(error_1)];
                 case 6: return [2 /*return*/];
             }
         });
@@ -170,122 +170,64 @@ var getItemOnly = function (baseurl, headers, collectionName, itemUuid) { return
 }); };
 exports.getItemOnly = getItemOnly;
 var createItem = function (baseurl, headers, collectionName, body) { return __awaiter(void 0, void 0, void 0, function () {
-    var url, response, result, error_2, message;
-    var _a;
-    return __generator(this, function (_b) {
-        switch (_b.label) {
-            case 0:
-                url = "".concat(baseurl, "/collection/").concat(collectionName, "/items");
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 6, , 7]);
-                return [4 /*yield*/, fetch(url, {
-                        method: "POST",
-                        headers: headers,
-                        body: JSON.stringify(body),
-                    })];
-            case 2:
-                response = _b.sent();
-                if (!!response.ok) return [3 /*break*/, 4];
-                return [4 /*yield*/, (0, util_1.processCreateErrorResponse)(response)];
-            case 3: return [2 /*return*/, _b.sent()];
-            case 4: return [4 /*yield*/, response.json()];
-            case 5:
-                result = _b.sent();
-                return [2 /*return*/, (0, util_1.processCreateItemResponse)(result)];
-            case 6:
-                error_2 = _b.sent();
-                message = (_a = error_2 === null || error_2 === void 0 ? void 0 : error_2.message) === null || _a === void 0 ? void 0 : _a.replace("fetch failed", "Network Error");
-                return [2 /*return*/, { code: 500, error: message, data: [], count: 0, status: "failed" }];
-            case 7: return [2 /*return*/];
-        }
+    var url;
+    return __generator(this, function (_a) {
+        url = "".concat(baseurl, "/collection/").concat(collectionName, "/items");
+        return [2 /*return*/, request(url, {
+                method: "POST",
+                headers: headers,
+                body: JSON.stringify(body),
+            })];
     });
 }); };
 exports.createItem = createItem;
 var getItemsWithFilter = function (baseurl, headers, collectionName, filterUuid) { return __awaiter(void 0, void 0, void 0, function () {
-    var url, response, result, error_3, message;
-    var _a;
-    return __generator(this, function (_b) {
-        switch (_b.label) {
-            case 0:
-                url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/items");
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 6, , 7]);
-                return [4 /*yield*/, fetch(url, { method: "GET", headers: headers })];
-            case 2:
-                response = _b.sent();
-                if (!!response.ok) return [3 /*break*/, 4];
-                return [4 /*yield*/, (0, util_1.processCreateErrorResponse)(response)];
-            case 3: return [2 /*return*/, _b.sent()];
-            case 4: return [4 /*yield*/, response.json()];
-            case 5:
-                result = _b.sent();
-                return [2 /*return*/, result];
-            case 6:
-                error_3 = _b.sent();
-                message = (_a = error_3 === null || error_3 === void 0 ? void 0 : error_3.message) === null || _a === void 0 ? void 0 : _a.replace("fetch failed", "Network Error");
-                return [2 /*return*/, { code: 500, error: message, data: [], count: 0, status: "failed" }];
-            case 7: return [2 /*return*/];
-        }
+    var url;
+    return __generator(this, function (_a) {
+        url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/items");
+        return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
 exports.getItemsWithFilter = getItemsWithFilter;
 var getItemsCountWithFilter = function (baseurl, headers, collectionName, filterUuid) { return __awaiter(void 0, void 0, void 0, function () {
-    var url, response, result, error_4, message;
-    var _a;
-    return __generator(this, function (_b) {
-        switch (_b.label) {
-            case 0:
-                url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/count");
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 6, , 7]);
-                return [4 /*yield*/, fetch(url, { method: "GET", headers: headers })];
-            case 2:
-                response = _b.sent();
-                if (!!response.ok) return [3 /*break*/, 4];
-                return [4 /*yield*/, (0, util_1.createErrorResponse)(response)];
-            case 3: return [2 /*return*/, _b.sent()];
-            case 4: return [4 /*yield*/, response.json()];
-            case 5:
-                result = _b.sent();
-                return [2 /*return*/, (0, util_1.processFilterResponse)(result)];
-            case 6:
-                error_4 = _b.sent();
-                message = (_a = error_4 === null || error_4 === void 0 ? void 0 : error_4.message) === null || _a === void 0 ? void 0 : _a.replace("fetch failed", "Network Error");
-                return [2 /*return*/, { code: 500, error: message, data: [], count: 0, status: "failed" }];
-            case 7: return [2 /*return*/];
-        }
+    var url;
+    return __generator(this, function (_a) {
+        url = "".concat(baseurl, "/collection/").concat(collectionName, "/filter/").concat(filterUuid, "/count");
+        return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
 exports.getItemsCountWithFilter = getItemsCountWithFilter;
+var buildItemsQueryParams = function (reqQuery, query, includeBodyFilters) {
+    if (includeBodyFilters === void 0) { includeBodyFilters = true; }
+    var queryParams = new URLSearchParams();
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortField)
+        queryParams.append("sortField", reqQuery.sortField);
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortOrder)
+        queryParams.append("sortOrder", reqQuery.sortOrder);
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.includeFields)
+        queryParams.append("includeFields", reqQuery.includeFields);
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.excludeFields)
+        queryParams.append("excludeFields", reqQuery.excludeFields);
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.searchTerm)
+        queryParams.append("searchTerm", reqQuery.searchTerm);
+    if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.isPagination) {
+        queryParams.append("page", reqQuery.page);
+        queryParams.append("limit", reqQuery.limit);
+    }
+    if (includeBodyFilters && Array.isArray(query)) {
+        query.forEach(function (entry) {
+            var conditionString = constants_1.QueryOperation[entry.condition];
+            var field = "".concat(entry.field);
+            var value = "".concat(entry.value);
+            queryParams.append("".concat(field, ":").concat(conditionString), "".concat(value));
+        });
+    }
+    return queryParams;
+};
 var getAllItems = function (baseurl, headers, collectionName, reqQuery, query) { return __awaiter(void 0, void 0, void 0, function () {
     var queryParams, url;
     return __generator(this, function (_a) {
-        queryParams = new URLSearchParams();
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortField)
-            queryParams.append("sortField", reqQuery.sortField);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortOrder)
-            queryParams.append("sortOrder", reqQuery.sortOrder);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.includeFields)
-            queryParams.append("includeFields", reqQuery.includeFields);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.excludeFields)
-            queryParams.append("excludeFields", reqQuery.excludeFields);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.searchTerm)
-            queryParams.append("searchTerm", reqQuery.searchTerm);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.isPagination) {
-            queryParams.append("page", reqQuery.page);
-            queryParams.append("limit", reqQuery.limit);
-        }
-        if (Array.isArray(query)) {
-            query.forEach(function (query) {
-                var conditionString = constants_1.QueryOperation[query.condition];
-                var field = "".concat(query.field);
-                var value = "".concat(query.value);
-                queryParams.append("".concat(field, ":").concat(conditionString), "".concat(value));
-            });
-        }
+        queryParams = buildItemsQueryParams(reqQuery, query, true);
         url = "".concat(baseurl, "/collection/").concat(collectionName, "/items?").concat(queryParams.toString());
         return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
@@ -321,21 +263,7 @@ exports.getAllItemsOnly = getAllItemsOnly;
 var getAllItemsPost = function (baseurl, headers, collectionName, reqQuery, query) { return __awaiter(void 0, void 0, void 0, function () {
     var queryParams, searchBody, url;
     return __generator(this, function (_a) {
-        queryParams = new URLSearchParams();
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortField)
-            queryParams.append("sortField", reqQuery.sortField);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.sortOrder)
-            queryParams.append("sortOrder", reqQuery.sortOrder);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.includeFields)
-            queryParams.append("includeFields", reqQuery.includeFields);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.excludeFields)
-            queryParams.append("excludeFields", reqQuery.excludeFields);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.searchTerm)
-            queryParams.append("searchTerm", reqQuery.searchTerm);
-        if (reqQuery === null || reqQuery === void 0 ? void 0 : reqQuery.isPagination) {
-            queryParams.append("page", reqQuery.page);
-            queryParams.append("limit", reqQuery.limit);
-        }
+        queryParams = buildItemsQueryParams(reqQuery, query, false);
         searchBody = {};
         if (Array.isArray(query)) {
             query.forEach(function (body) {
@@ -365,31 +293,10 @@ var getItemsByids = function (baseurl, headers, collectionName, body) { return _
 }); };
 exports.getItemsByids = getItemsByids;
 var getItemWithUuid = function (baseurl, headers, collectionName, itemId) { return __awaiter(void 0, void 0, void 0, function () {
-    var url, response, result, error_5, message;
-    var _a;
-    return __generator(this, function (_b) {
-        switch (_b.label) {
-            case 0:
-                url = "".concat(baseurl, "/collection/").concat(collectionName, "/item/").concat(itemId);
-                _b.label = 1;
-            case 1:
-                _b.trys.push([1, 6, , 7]);
-                return [4 /*yield*/, fetch(url, { method: "GET", headers: headers })];
-            case 2:
-                response = _b.sent();
-                if (!!response.ok) return [3 /*break*/, 4];
-                return [4 /*yield*/, (0, util_1.processCreateErrorResponse)(response)];
-            case 3: return [2 /*return*/, _b.sent()];
-            case 4: return [4 /*yield*/, response.json()];
-            case 5:
-                result = _b.sent();
-                return [2 /*return*/, result];
-            case 6:
-                error_5 = _b.sent();
-                message = (_a = error_5 === null || error_5 === void 0 ? void 0 : error_5.message) === null || _a === void 0 ? void 0 : _a.replace("fetch failed", "Network Error");
-                return [2 /*return*/, { code: 500, error: message, data: [], count: 0, status: "failed" }];
-            case 7: return [2 /*return*/];
-        }
+    var url;
+    return __generator(this, function (_a) {
+        url = "".concat(baseurl, "/collection/").concat(collectionName, "/item/").concat(itemId);
+        return [2 /*return*/, request(url, { method: "GET", headers: headers })];
     });
 }); };
 exports.getItemWithUuid = getItemWithUuid;
