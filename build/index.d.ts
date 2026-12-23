@@ -1,9 +1,9 @@
 import { Query, SearchPaginate } from "./utils/constants";
 export declare enum Environment {
-  PRODUCTION = "PRODUCTION",
-  PREVIEW = "PREVIEW",
-  BETA = "BETA",
-  ALPHA = "ALPHA",
+    PRODUCTION = "PRODUCTION",
+    PREVIEW = "PREVIEW",
+    BETA = "BETA",
+    ALPHA = "ALPHA"
 }
 export interface DrapcodeApiOptions {
     xTenantId?: string;
@@ -42,6 +42,7 @@ export declare class DrapcodeApis {
     getHeaders(): Record<string, string>;
     private callApi;
     getAllItems(collectionName: string, reqQuery?: SearchPaginate | any, query?: Query[] | []): Promise<import("./utils/util").StandardSdkResponse<unknown, import("./utils/util").StandardSdkMeta>>;
+    getAllItemsOnly(collectionName: string, reqQuery?: SearchPaginate | any, query?: Query[] | []): Promise<import("./utils/util").StandardSdkResponse<unknown, import("./utils/util").StandardSdkMeta>>;
     getAllItemsPost(collectionName: string, reqQuery?: SearchPaginate | any, query?: Query[] | []): Promise<import("./utils/util").StandardSdkResponse<unknown, import("./utils/util").StandardSdkMeta>>;
     createItem(collectionName: string, body: any): Promise<import("./utils/util").StandardSdkResponse<unknown, import("./utils/util").StandardSdkMeta>>;
     getItemsWithFilter(collectionName: string, filterUuid: string): Promise<import("./utils/util").StandardSdkResponse<unknown, import("./utils/util").StandardSdkMeta>>;
