@@ -8,6 +8,7 @@ export declare enum Environment {
 export interface DrapcodeApiOptions {
     xTenantId?: string;
     xSubTenantId?: string;
+    xUserSettingId?: string;
     authorization?: string;
     environment?: Environment | keyof typeof Environment | string;
 }
@@ -15,6 +16,7 @@ export declare class DrapcodeApis {
     private seoName;
     private xTenantId?;
     private xSubTenantId?;
+    private xUserSettingId?;
     private authorization?;
     private environment;
     private API_PATH;
@@ -32,6 +34,8 @@ export declare class DrapcodeApis {
     getXTenantId(): string | undefined;
     setXSubTenantId(subTenantId: string): void;
     getXSubTenantId(): string | undefined;
+    setXUserSettingId(userSettingId: string): void;
+    getXUserSettingId(): string | undefined;
     info(): any;
     private getEnvSubdomain;
     getBaseUrl(): string;
@@ -62,4 +66,4 @@ export declare class DrapcodeApis {
 export * from "./utils/index";
 export * from "./utils/crypt";
 export * from "./utils/constants";
-export { StandardSdkStatus, StandardSdkMeta, StandardSdkErrorDetails, StandardSdkError, StandardSdkResponse, normalizeSdkResponse, } from "./utils/util";
+export { StandardSdkMeta, StandardSdkErrorDetails, StandardSdkError, StandardSdkResponse, normalizeSdkResponse, } from "./utils/util";
