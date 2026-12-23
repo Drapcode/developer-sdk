@@ -1,25 +1,28 @@
 import { Query, QueryOperation, SearchPaginate } from "../utils/constants";
 import {
+  StandardSdkResponse,
   createErrorResponse,
-  processCreateErrorResponse,
-  processCreateItemResponse,
-  processFilterResponse,
-  processResponse,
+  createNetworkErrorResponse,
+  normalizeSdkResponse,
+  readResponseBody,
 } from "../utils/util";
 
-const request = async <T>(
+const request = async <T = unknown>(
   url: string,
   options: RequestInit,
   process: boolean = true,
-): Promise<T | { code: number; error: string; message: string }> => {
+): Promise<StandardSdkResponse<T>> => {
   try {
     const response = await fetch(url, options);
-    if (!response.ok) return await createErrorResponse(response);
-    const result = await response.json();
-    return process ? processResponse(result) : result;
+    if (!response.ok) {
+      return (await createErrorResponse(response)) as StandardSdkResponse<T>;
+    }
+    const result = await readResponseBody(response);
+    return process
+      ? normalizeSdkResponse<T>(result, response.status)
+      : (result as StandardSdkResponse<T>);
   } catch (error: any) {
-    const message = error?.message?.replace("fetch failed", "Network Error");
-    return { code: 500, error: message, message };
+    return createNetworkErrorResponse(error) as StandardSdkResponse<T>;
   }
 };
 
@@ -139,6 +142,7 @@ export const getItemOnly = async (
   const url = `${baseurl}/collection/${collectionName}/item-only/${itemUuid}`;
   return request(url, { method: "GET", headers });
 };
+
 /**
  * Final Start
  */
@@ -149,20 +153,11 @@ export const createItem = async (
   body: any,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/items`;
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    });
-    if (!response.ok) return await processCreateErrorResponse(response);
-
-    const result = await response.json();
-    return processCreateItemResponse(result);
-  } catch (error: any) {
-    const message = error?.message?.replace("fetch failed", "Network Error");
-    return { code: 500, error: message, data: [], count: 0, status: "failed" };
-  }
+  return request(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
 };
 
 export const getItemsWithFilter = async (
@@ -172,16 +167,7 @@ export const getItemsWithFilter = async (
   filterUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/filter/${filterUuid}/items`;
-  try {
-    const response = await fetch(url, { method: "GET", headers });
-    if (!response.ok) return await processCreateErrorResponse(response);
-
-    const result = await response.json();
-    return result;
-  } catch (error: any) {
-    const message = error?.message?.replace("fetch failed", "Network Error");
-    return { code: 500, error: message, data: [], count: 0, status: "failed" };
-  }
+  return request(url, { method: "GET", headers });
 };
 
 export const getItemsCountWithFilter = async (
@@ -191,16 +177,37 @@ export const getItemsCountWithFilter = async (
   filterUuid: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/filter/${filterUuid}/count`;
-  try {
-    const response = await fetch(url, { method: "GET", headers });
-    if (!response.ok) return await createErrorResponse(response);
+  return request(url, { method: "GET", headers });
+};
 
-    const result = await response.json();
-    return processFilterResponse(result);
-  } catch (error: any) {
-    const message = error?.message?.replace("fetch failed", "Network Error");
-    return { code: 500, error: message, data: [], count: 0, status: "failed" };
+const buildItemsQueryParams = (
+  reqQuery?: SearchPaginate | any,
+  query?: Query[] | [],
+  includeBodyFilters: boolean = true,
+): URLSearchParams => {
+  const queryParams = new URLSearchParams();
+
+  if (reqQuery?.sortField) queryParams.append("sortField", reqQuery.sortField);
+  if (reqQuery?.sortOrder) queryParams.append("sortOrder", reqQuery.sortOrder);
+  if (reqQuery?.includeFields)
+    queryParams.append("includeFields", reqQuery.includeFields);
+  if (reqQuery?.excludeFields)
+    queryParams.append("excludeFields", reqQuery.excludeFields);
+  if (reqQuery?.searchTerm)
+    queryParams.append("searchTerm", reqQuery.searchTerm);
+  if (reqQuery?.isPagination) {
+    queryParams.append("page", reqQuery.page);
+    queryParams.append("limit", reqQuery.limit);
   }
+  if (includeBodyFilters && Array.isArray(query)) {
+    query.forEach((entry) => {
+      const conditionString = QueryOperation[entry.condition];
+      const field = `${entry.field}`;
+      const value = `${entry.value}`;
+      queryParams.append(`${field}:${conditionString}`, `${value}`);
+    });
+  }
+  return queryParams;
 };
 
 export const getAllItems = async (
@@ -210,31 +217,11 @@ export const getAllItems = async (
   reqQuery: SearchPaginate,
   query: Query[],
 ) => {
-  const queryParams = new URLSearchParams();
-
-  if (reqQuery?.sortField) queryParams.append("sortField", reqQuery.sortField);
-  if (reqQuery?.sortOrder) queryParams.append("sortOrder", reqQuery.sortOrder);
-  if (reqQuery?.includeFields)
-    queryParams.append("includeFields", reqQuery.includeFields);
-  if (reqQuery?.excludeFields)
-    queryParams.append("excludeFields", reqQuery.excludeFields);
-  if (reqQuery?.searchTerm)
-    queryParams.append("searchTerm", reqQuery.searchTerm);
-  if (reqQuery?.isPagination) {
-    queryParams.append("page", reqQuery.page);
-    queryParams.append("limit", reqQuery.limit);
-  }
-  if (Array.isArray(query)) {
-    query.forEach((query) => {
-      const conditionString = QueryOperation[query.condition];
-      const field = `${query.field}`;
-      const value = `${query.value}`;
-      queryParams.append(`${field}:${conditionString}`, `${value}`);
-    });
-  }
+  const queryParams = buildItemsQueryParams(reqQuery, query, true);
   const url = `${baseurl}/collection/${collectionName}/items?${queryParams.toString()}`;
   return request(url, { method: "GET", headers });
 };
+
 export const getAllItemsPost = async (
   baseurl: string,
   headers: Record<string, string>,
@@ -242,20 +229,7 @@ export const getAllItemsPost = async (
   reqQuery: SearchPaginate,
   query: Query[],
 ) => {
-  const queryParams = new URLSearchParams();
-
-  if (reqQuery?.sortField) queryParams.append("sortField", reqQuery.sortField);
-  if (reqQuery?.sortOrder) queryParams.append("sortOrder", reqQuery.sortOrder);
-  if (reqQuery?.includeFields)
-    queryParams.append("includeFields", reqQuery.includeFields);
-  if (reqQuery?.excludeFields)
-    queryParams.append("excludeFields", reqQuery.excludeFields);
-  if (reqQuery?.searchTerm)
-    queryParams.append("searchTerm", reqQuery.searchTerm);
-  if (reqQuery?.isPagination) {
-    queryParams.append("page", reqQuery.page);
-    queryParams.append("limit", reqQuery.limit);
-  }
+  const queryParams = buildItemsQueryParams(reqQuery, query, false);
   const searchBody: Record<string, string> = {};
   if (Array.isArray(query)) {
     query.forEach((body) => {
@@ -270,6 +244,7 @@ export const getAllItemsPost = async (
     body: JSON.stringify(searchBody),
   });
 };
+
 export const getItemsByids = async (
   baseurl: string,
   headers: Record<string, string>,
@@ -291,17 +266,9 @@ export const getItemWithUuid = async (
   itemId: string,
 ) => {
   const url = `${baseurl}/collection/${collectionName}/item/${itemId}`;
-  try {
-    const response = await fetch(url, { method: "GET", headers });
-    if (!response.ok) return await processCreateErrorResponse(response);
-
-    const result = await response.json();
-    return result;
-  } catch (error: any) {
-    const message = error?.message?.replace("fetch failed", "Network Error");
-    return { code: 500, error: message, data: [], count: 0, status: "failed" };
-  }
+  return request(url, { method: "GET", headers });
 };
+
 /**
  * Final Stop
  */

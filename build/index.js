@@ -59,7 +59,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DrapcodeApis = exports.Environment = void 0;
+exports.normalizeSdkResponse = exports.DrapcodeApis = exports.Environment = void 0;
 var methods_1 = require("./methods/methods");
 var Environment;
 (function (Environment) {
@@ -82,6 +82,7 @@ var DrapcodeApis = /** @class */ (function () {
         this.seoName = projectSeoName;
         this.xTenantId = opts === null || opts === void 0 ? void 0 : opts.xTenantId;
         this.xSubTenantId = opts === null || opts === void 0 ? void 0 : opts.xSubTenantId;
+        this.xUserSettingId = opts === null || opts === void 0 ? void 0 : opts.xUserSettingId;
         this.authorization = opts === null || opts === void 0 ? void 0 : opts.authorization;
         this.environment =
             (_a = opts === null || opts === void 0 ? void 0 : opts.environment) !== null && _a !== void 0 ? _a : Environment.PRODUCTION;
@@ -119,6 +120,12 @@ var DrapcodeApis = /** @class */ (function () {
     DrapcodeApis.prototype.getXSubTenantId = function () {
         return this.xSubTenantId;
     };
+    DrapcodeApis.prototype.setXUserSettingId = function (userSettingId) {
+        this.xUserSettingId = userSettingId;
+    };
+    DrapcodeApis.prototype.getXUserSettingId = function () {
+        return this.xUserSettingId;
+    };
     DrapcodeApis.prototype.info = function () {
         var headers = this.getHeaders();
         if (headers.Authorization) {
@@ -128,6 +135,7 @@ var DrapcodeApis = /** @class */ (function () {
             seoName: this.seoName,
             xTenantId: this.xTenantId,
             xSubTenantId: this.xSubTenantId,
+            xUserSettingId: this.xUserSettingId,
             authorization: this.authorization ? "[redacted]" : undefined,
             environment: this.environment,
             api: this.API_PATH,
@@ -168,6 +176,9 @@ var DrapcodeApis = /** @class */ (function () {
         }
         if (this.xSubTenantId) {
             headers["x-sub-tenant-id"] = this.xSubTenantId;
+        }
+        if (this.xUserSettingId) {
+            headers["x-user-setting-id"] = this.xUserSettingId;
         }
         if (this.authorization) {
             headers["Authorization"] = this.authorization;
@@ -342,3 +353,5 @@ exports.DrapcodeApis = DrapcodeApis;
 __exportStar(require("./utils/index"), exports);
 __exportStar(require("./utils/crypt"), exports);
 __exportStar(require("./utils/constants"), exports);
+var util_1 = require("./utils/util");
+Object.defineProperty(exports, "normalizeSdkResponse", { enumerable: true, get: function () { return util_1.normalizeSdkResponse; } });
