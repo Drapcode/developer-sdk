@@ -36,6 +36,7 @@ const API_VERSION = 3;
 export interface DrapcodeApiOptions {
   xTenantId?: string;
   xSubTenantId?: string;
+  xUserSettingId?: string;
   authorization?: string;
   environment?: Environment | keyof typeof Environment | string;
 }
@@ -44,6 +45,7 @@ export class DrapcodeApis {
   private seoName: string;
   private xTenantId?: string;
   private xSubTenantId?: string;
+  private xUserSettingId?: string;
   private authorization?: string; //authorization
   private environment: Environment | string;
 
@@ -63,6 +65,7 @@ export class DrapcodeApis {
     this.seoName = projectSeoName;
     this.xTenantId = opts?.xTenantId;
     this.xSubTenantId = opts?.xSubTenantId;
+    this.xUserSettingId = opts?.xUserSettingId;
     this.authorization = opts?.authorization;
     this.environment =
       (opts?.environment as Environment) ?? Environment.PRODUCTION;
@@ -107,6 +110,13 @@ export class DrapcodeApis {
     return this.xSubTenantId;
   }
 
+  public setXUserSettingId(userSettingId: string) {
+    this.xUserSettingId = userSettingId;
+  }
+  public getXUserSettingId(): string | undefined {
+    return this.xUserSettingId;
+  }
+
   public info(): any {
     const headers = this.getHeaders();
     if (headers.Authorization) {
@@ -116,6 +126,7 @@ export class DrapcodeApis {
       seoName: this.seoName,
       xTenantId: this.xTenantId,
       xSubTenantId: this.xSubTenantId,
+      xUserSettingId: this.xUserSettingId,
       authorization: this.authorization ? "[redacted]" : undefined,
       environment: this.environment,
       api: this.API_PATH,
@@ -159,6 +170,9 @@ export class DrapcodeApis {
     }
     if (this.xSubTenantId) {
       headers["x-sub-tenant-id"] = this.xSubTenantId;
+    }
+    if (this.xUserSettingId) {
+      headers["x-user-setting-id"] = this.xUserSettingId;
     }
     if (this.authorization) {
       headers["Authorization"] = this.authorization;
@@ -275,7 +289,6 @@ export * from "./utils/index";
 export * from "./utils/crypt";
 export * from "./utils/constants";
 export {
-  StandardSdkStatus,
   StandardSdkMeta,
   StandardSdkErrorDetails,
   StandardSdkError,

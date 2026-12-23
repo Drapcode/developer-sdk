@@ -53,12 +53,14 @@ var DEFAULT_MESSAGES = {
     201: "Created",
     202: "Accepted",
     204: "No Content",
-    400: "Bad Request",
+    400: "Invalid Request.",
     401: "Unauthorized",
-    403: "Forbidden",
+    403: "You are not authorize to perform this action.",
     404: "Not Found",
+    405: "Method not allowed.",
     409: "Conflict",
-    422: "Unprocessable Entity",
+    415: "Unsupported Media Type.",
+    422: "Request Validation Failed.",
     429: "Too Many Requests",
     500: "Internal Server Error",
     502: "Bad Gateway",
@@ -161,21 +163,26 @@ var isStandardSdkResponse = function (value) {
         return false;
     }
     var keys = Object.keys(value);
-    if (keys.length !== 5) {
+    if (keys.length !== 6) {
         return false;
     }
-    if (!("status" in value) ||
+    if (!("success" in value) ||
+        !("status" in value) ||
         !("message" in value) ||
         !("data" in value) ||
         !("meta" in value) ||
         !("error" in value)) {
         return false;
     }
-    var validStatus = value.status === "success" || value.status === "error";
+    var validSuccess = typeof value.success === "boolean";
+    var validStatus = typeof value.status === "number" &&
+        value.status >= 100 &&
+        value.status < 600 &&
+        Math.floor(value.status) === value.status;
     var validMessage = typeof value.message === "string";
     var validMeta = value.meta === null || isPlainObject(value.meta);
     var validError = value.error === null || isPlainObject(value.error);
-    return validStatus && validMessage && validMeta && validError;
+    return validSuccess && validStatus && validMessage && validMeta && validError;
 };
 exports.isStandardSdkResponse = isStandardSdkResponse;
 var readResponseBody = function (response) { return __awaiter(void 0, void 0, void 0, function () {
@@ -215,9 +222,10 @@ var normalizeSdkResponse = function (payload, httpStatus) {
     if (httpStatus === void 0) { httpStatus = 200; }
     var effectiveStatus = typeof httpStatus === "number" && httpStatus >= 100 && httpStatus < 600 ? httpStatus : 200;
     if ((0, exports.isStandardSdkResponse)(payload)) {
-        if (effectiveStatus >= 400 && payload.status === "error" && !payload.error) {
+        if (effectiveStatus >= 400 && !payload.success && !payload.error) {
             return {
-                status: "error",
+                success: false,
+                status: payload.status || effectiveStatus,
                 message: payload.message || getDefaultMessage(effectiveStatus),
                 data: null,
                 meta: null,
@@ -247,7 +255,8 @@ var normalizeSdkResponse = function (payload, httpStatus) {
                 ? normalizeTextErrorMessage(payload.trim())
                 : getDefaultMessage(effectiveStatus);
             return {
-                status: "error",
+                success: false,
+                status: effectiveStatus,
                 message: msg,
                 data: null,
                 meta: null,
@@ -314,7 +323,8 @@ var normalizeSdkResponse = function (payload, httpStatus) {
             }
         }
         return {
-            status: "error",
+            success: false,
+            status: effectiveStatus,
             message: message_1,
             data: null,
             meta: null,
@@ -323,7 +333,8 @@ var normalizeSdkResponse = function (payload, httpStatus) {
     }
     if (payload === undefined || payload === null) {
         return {
-            status: "success",
+            success: true,
+            status: effectiveStatus,
             message: "Success",
             data: null,
             meta: null,
@@ -334,7 +345,8 @@ var normalizeSdkResponse = function (payload, httpStatus) {
         typeof payload !== "object" ||
         isRawEntityDocument(payload)) {
         return {
-            status: "success",
+            success: true,
+            status: effectiveStatus,
             message: "Success",
             data: payload,
             meta: null,
@@ -387,7 +399,8 @@ var normalizeSdkResponse = function (payload, httpStatus) {
         data = Object.keys(remaining).length > 0 ? remaining : null;
     }
     return {
-        status: "success",
+        success: true,
+        status: effectiveStatus,
         message: message,
         data: data,
         meta: Object.keys(metaObj).length > 0 ? metaObj : null,
@@ -415,7 +428,8 @@ var createNetworkErrorResponse = function (error) {
         : "Network Error";
     var message = rawMessage.replace("fetch failed", "Network Error");
     return {
-        status: "error",
+        success: false,
+        status: 500,
         message: message,
         data: null,
         meta: null,

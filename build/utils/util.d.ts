@@ -1,4 +1,3 @@
-export type StandardSdkStatus = "success" | "error";
 export type StandardSdkMeta = Record<string, unknown> | null;
 export interface StandardSdkErrorDetails {
     code?: string | number;
@@ -8,7 +7,8 @@ export interface StandardSdkErrorDetails {
 }
 export type StandardSdkError = StandardSdkErrorDetails | null;
 export interface StandardSdkResponse<TData = unknown, TMeta extends Record<string, unknown> | null = StandardSdkMeta> {
-    status: StandardSdkStatus;
+    success: boolean;
+    status: number;
     message: string;
     data: TData | null;
     meta: TMeta;

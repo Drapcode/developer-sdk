@@ -1,5 +1,3 @@
-export type StandardSdkStatus = "success" | "error";
-
 export type StandardSdkMeta = Record<string, unknown> | null;
 
 export interface StandardSdkErrorDetails {
@@ -15,7 +13,8 @@ export interface StandardSdkResponse<
   TData = unknown,
   TMeta extends Record<string, unknown> | null = StandardSdkMeta,
 > {
-  status: StandardSdkStatus;
+  success: boolean;
+  status: number;
   message: string;
   data: TData | null;
   meta: TMeta;
@@ -27,12 +26,14 @@ const DEFAULT_MESSAGES: Record<number, string> = {
   201: "Created",
   202: "Accepted",
   204: "No Content",
-  400: "Bad Request",
+  400: "Invalid Request.",
   401: "Unauthorized",
-  403: "Forbidden",
+  403: "You are not authorize to perform this action.",
   404: "Not Found",
+  405: "Method not allowed.",
   409: "Conflict",
-  422: "Unprocessable Entity",
+  415: "Unsupported Media Type.",
+  422: "Request Validation Failed.",
   429: "Too Many Requests",
   500: "Internal Server Error",
   502: "Bad Gateway",
@@ -141,10 +142,11 @@ export const isStandardSdkResponse = (
     return false;
   }
   const keys = Object.keys(value);
-  if (keys.length !== 5) {
+  if (keys.length !== 6) {
     return false;
   }
   if (
+    !("success" in value) ||
     !("status" in value) ||
     !("message" in value) ||
     !("data" in value) ||
@@ -153,11 +155,16 @@ export const isStandardSdkResponse = (
   ) {
     return false;
   }
-  const validStatus = value.status === "success" || value.status === "error";
+  const validSuccess = typeof value.success === "boolean";
+  const validStatus =
+    typeof value.status === "number" &&
+    value.status >= 100 &&
+    value.status < 600 &&
+    Math.floor(value.status) === value.status;
   const validMessage = typeof value.message === "string";
   const validMeta = value.meta === null || isPlainObject(value.meta);
   const validError = value.error === null || isPlainObject(value.error);
-  return validStatus && validMessage && validMeta && validError;
+  return validSuccess && validStatus && validMessage && validMeta && validError;
 };
 
 export const readResponseBody = async (response: any): Promise<unknown> => {
@@ -188,9 +195,10 @@ export const normalizeSdkResponse = <TData = unknown>(
     typeof httpStatus === "number" && httpStatus >= 100 && httpStatus < 600 ? httpStatus : 200;
 
   if (isStandardSdkResponse(payload)) {
-    if (effectiveStatus >= 400 && payload.status === "error" && !payload.error) {
+    if (effectiveStatus >= 400 && !payload.success && !payload.error) {
       return {
-        status: "error",
+        success: false,
+        status: payload.status || effectiveStatus,
         message: payload.message || getDefaultMessage(effectiveStatus),
         data: null,
         meta: null,
@@ -229,7 +237,8 @@ export const normalizeSdkResponse = <TData = unknown>(
           ? normalizeTextErrorMessage(payload.trim())
           : getDefaultMessage(effectiveStatus);
       return {
-        status: "error",
+        success: false,
+        status: effectiveStatus,
         message: msg,
         data: null,
         meta: null,
@@ -307,7 +316,8 @@ export const normalizeSdkResponse = <TData = unknown>(
     }
 
     return {
-      status: "error",
+      success: false,
+      status: effectiveStatus,
       message,
       data: null,
       meta: null,
@@ -317,7 +327,8 @@ export const normalizeSdkResponse = <TData = unknown>(
 
   if (payload === undefined || payload === null) {
     return {
-      status: "success",
+      success: true,
+      status: effectiveStatus,
       message: "Success",
       data: null,
       meta: null,
@@ -331,7 +342,8 @@ export const normalizeSdkResponse = <TData = unknown>(
     isRawEntityDocument(payload)
   ) {
     return {
-      status: "success",
+      success: true,
+      status: effectiveStatus,
       message: "Success",
       data: payload as TData,
       meta: null,
@@ -387,7 +399,8 @@ export const normalizeSdkResponse = <TData = unknown>(
   }
 
   return {
-    status: "success",
+    success: true,
+    status: effectiveStatus,
     message,
     data: data as TData,
     meta: Object.keys(metaObj).length > 0 ? metaObj : null,
@@ -412,7 +425,8 @@ export const createNetworkErrorResponse = (
       : "Network Error";
   const message = rawMessage.replace("fetch failed", "Network Error");
   return {
-    status: "error",
+    success: false,
+    status: 500,
     message,
     data: null,
     meta: null,
